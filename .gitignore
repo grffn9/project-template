@@ -1,7 +1,33 @@
-# Secrets
+# Secrets (to commit a harmless match, such as a public certificate: git add -f <file>)
 .env
 .env.*
 !.env.example
+*.env
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+!id_rsa*.pub
+!id_ed25519*.pub
+credentials.json
+service-account*.json
+
+# SQLite databases and their side files (they hold real data)
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal
 
 # Node
 node_modules/
