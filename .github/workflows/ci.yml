@@ -45,7 +45,11 @@ jobs:
           python -m pip install --upgrade pip
           [ -f requirements.txt ] && pip install -r requirements.txt
           [ -f requirements-dev.txt ] && pip install -r requirements-dev.txt
-          [ -f pyproject.toml ] && pip install -e .
+          if [ -f pyproject.toml ]; then
+            # A file with only tool settings (pytest, ruff) is not a package.
+            package=$(python -c 'import tomllib; t = tomllib.load(open("pyproject.toml", "rb")); print("project" in t or "build-system" in t)')
+            if [ "$package" = True ]; then pip install -e .; fi
+          fi
           pip install pytest
           python -m pytest || { code=$?; [ "$code" -eq 5 ] && echo "No tests collected" || exit "$code"; }
 
