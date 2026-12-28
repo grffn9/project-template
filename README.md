@@ -11,7 +11,7 @@ A GitHub template repository for projects where several AI coding agents (Claude
 
 **Issue and PR templates.** The "Agent task" issue form asks for a goal, checkable acceptance criteria, the files in scope and notes. The PR template asks what changed, how it was verified (commands and results), what was left undone, and which agent built it.
 
-**CI that detects the stack.** `.github/workflows/ci.yml` runs on every pull request and push to `main`. It checks for `package.json`, `pyproject.toml` or `requirements.txt` and runs what it finds: `npm ci`, lint, typecheck and tests for Node; install and `pytest` for Python. Before any stack exists it passes with a note, so the first PR is not red.
+**CI that detects the stack.** `.github/workflows/ci.yml` runs on every pull request and push to `main`. It checks the repo root for `package.json`, `pyproject.toml` or `requirements.txt` and runs what it finds: `npm ci`, lint, typecheck and tests for Node; install and `pytest` for Python. Before any stack exists it passes with a note, so the first PR is not red. If the root has none of these files but a subfolder does (such as `web/package.json`), it fails and says what to change, because nothing would be checked. When the root has one, CI doesn't look at projects in subfolders.
 
 **Cross-platform defaults.** `.gitattributes` keeps LF line endings on every OS (CRLF only for `.ps1`, `.bat` and `.cmd`). `.gitignore` covers `.env` files, common key and credential files, SQLite databases, Node, Python, editor and OS files, and per-machine agent settings. If a match is safe to commit, such as a test database, add it with `git add -f`. `.env.example` is the place to list every config variable with a placeholder.
 
@@ -49,7 +49,7 @@ Then:
 
 1. Replace this README.
 2. Fill in **Project** and **Commands** in `AGENTS.md`.
-3. Add the stack. CI picks up `package.json`, `pyproject.toml` or `requirements.txt` automatically.
+3. Add the stack. CI picks up `package.json`, `pyproject.toml` or `requirements.txt` at the repo root automatically. For a project in a subfolder, add `defaults: { run: { working-directory: your-folder } }` above `runs-on` in `.github/workflows/ci.yml`.
 4. Keep or change `LICENSE` to suit the new project.
 
 ## Agent labels
