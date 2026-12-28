@@ -13,7 +13,7 @@ A GitHub template repository for projects where several AI coding agents (Claude
 
 **CI that detects the stack.** `.github/workflows/ci.yml` runs on every pull request and push to `main`. It checks for `package.json`, `pyproject.toml` or `requirements.txt` and runs what it finds: `npm ci`, lint, typecheck and tests for Node; install and `pytest` for Python. Before any stack exists it passes with a note, so the first PR is not red.
 
-**Cross-platform defaults.** `.gitattributes` keeps LF line endings on every OS (CRLF only for `.ps1`, `.bat` and `.cmd`). `.gitignore` covers secrets, Node, Python, editor and OS files, and per-machine agent settings. `.env.example` is the place to list every config variable with a placeholder.
+**Cross-platform defaults.** `.gitattributes` keeps LF line endings on every OS (CRLF only for `.ps1`, `.bat` and `.cmd`). `.gitignore` covers `.env` files, common key and credential files, SQLite databases, Node, Python, editor and OS files, and per-machine agent settings. If a match is safe to commit, such as a test database, add it with `git add -f`. `.env.example` is the place to list every config variable with a placeholder.
 
 | File | Purpose |
 |---|---|
