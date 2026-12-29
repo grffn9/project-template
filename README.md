@@ -11,7 +11,9 @@ A GitHub template repository for projects where several AI coding agents (Claude
 
 **Issue and PR templates.** The "Agent task" issue form asks for a goal, checkable acceptance criteria, the files in scope and notes. The PR template asks what changed, how it was verified (commands and results), what was left undone, and which agent built it.
 
-**CI that detects the stack.** `.github/workflows/ci.yml` runs on every pull request and push to `main`. It checks the repo root for `package.json`, `pyproject.toml` or `requirements.txt` and runs what it finds: `npm ci`, lint, typecheck and tests for Node; install and `pytest` for Python. Before any stack exists it passes with a note, so the first PR is not red. If the root has none of these files but a subfolder does (such as `web/package.json`), it fails and says what to change, because nothing would be checked. When the root has one, CI doesn't look at projects in subfolders.
+**CI that detects the stack.** `.github/workflows/ci.yml` runs on every pull request and push to `main`. It checks the repo root for `package.json`, `pyproject.toml` or `requirements.txt` and runs what it finds: install, then the `lint`, `typecheck` and `test` scripts that `package.json` defines, for Node; install and `pytest` for Python. A repo with no tests (no `test` script, or nothing for `pytest` to collect) still gets green checks, so green doesn't mean tested. Before any stack exists it passes with a note, so the first PR is not red. If the root has none of these files but a subfolder does (such as `web/package.json`), it fails and says what to change, because nothing would be checked. When the root has one, CI doesn't look at projects in subfolders.
+
+**Dependency updates.** Where [Renovate](https://docs.renovatebot.com/) is installed, `renovate.json` has it merge minor and patch updates by itself once every check is green. In a repo with no tests, that means they merge untested. Major updates, 0.x versions and commit pins wait for a person, and npm and PyPI releases wait 3 days first.
 
 **Cross-platform defaults.** `.gitattributes` keeps LF line endings on every OS (CRLF only for `.ps1`, `.bat` and `.cmd`). `.gitignore` covers `.env` files, common key and credential files, SQLite databases, Node, Python, editor and OS files, and per-machine agent settings. If a match is safe to commit, such as a test database, add it with `git add -f`. `.env.example` is the place to list every config variable with a placeholder.
 
@@ -21,7 +23,8 @@ A GitHub template repository for projects where several AI coding agents (Claude
 | `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` | Point each tool at `AGENTS.md` |
 | `.github/ISSUE_TEMPLATE/agent-task.yml` | Spec format for work handed to an agent |
 | `.github/pull_request_template.md` | What every PR reports back |
-| `.github/workflows/ci.yml` | Lint, typecheck and tests for Node and/or Python |
+| `.github/workflows/ci.yml` | Lint, typecheck and tests for Node; `pytest` for Python |
+| `renovate.json` | Which dependency updates Renovate merges by itself, where it is installed |
 | `.gitattributes` | Same line endings on every OS |
 | `.env.example` | Placeholder for every config variable |
 
@@ -31,9 +34,10 @@ Click **Use this template** on GitHub, or:
 
 ```bash
 gh repo create my-app --private --template grffn9/project-template --clone
+cd my-app
 ```
 
-Templates don't copy labels, so create the agent labels in the new repo:
+Templates don't copy labels, so create the agent labels from inside the new repo's folder:
 
 ```bash
 gh label create agent-task --color 5319e7 --description "Work intended for an AI agent"
